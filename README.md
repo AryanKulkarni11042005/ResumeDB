@@ -11,4 +11,5 @@ Things to Complete
 - [ ] Embeddings using GLoVE
 - [ ] GUI using egui 
 Stay tuned!
+<br>
 Creator: Aryan Kulkarni :)
