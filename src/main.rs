@@ -1,12 +1,26 @@
+// Hides the extra console window on Windows (release builds only)
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod app;
 mod cosine;
+mod db;
+mod glove;
+mod text;
+mod tfidf;
 
-use cosine::cosine_similarity;
-fn main() {
-    let a = vec![1.0, 2.0, 3.0];
-    let b = vec![4.0, 5.0, 6.0];
+use eframe::egui;
 
-    match cosine_similarity(&a, &b) {
-        Some(sim) => println!("Cosine similarity: {sim:.4}"),   // 0.9746
-        None => println!("Undefined for a zero vector"),
-    }
+fn main() -> eframe::Result {
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_title("ResumeDB")
+            .with_inner_size([900.0, 650.0]),
+        ..Default::default()
+    };
+
+    eframe::run_native(
+        "ResumeDB",
+        options,
+        Box::new(|_cc| Ok(Box::new(app::ResumeApp::new()))),
+    )
 }

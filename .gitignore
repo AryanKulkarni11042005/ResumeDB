@@ -1,1 +1,4 @@
 /target
+/dist
+# GloVe files are too big for GitHub
+glove*.txt
